@@ -14,7 +14,7 @@ sections/
   soile-trust-bar.liquid   ← 4-item icon trust bar (forest green)
   soile-brand-story.liquid ← Split image/text brand story
   soile-collection.liquid  ← Product grid with hover effects
-  soile-featured-kit.liquid← Split feature section with item list
+  soile-featured-kit.liquid ← Split feature section with item list
   soile-values.liquid      ← 3-column values/icons section
   soile-reviews.liquid     ← 3-up review cards
   soile-email-signup.liquid← Email capture with Shopify form
