@@ -1,0 +1,201 @@
+{% comment %}
+  SOILE CO. — Email Signup Section
+  File: sections/soile-email-signup.liquid
+{% endcomment %}
+
+{% style %}
+  #soile-email-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 48px {{ section.settings.padding_bottom }}px;
+  }
+  #soile-email-{{ section.id }} .email__inner {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  #soile-email-{{ section.id }} .email__eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: {% if section.settings.bg_color == '#2C3B2D' %}rgba(200,221,184,0.9){% else %}var(--soile-sage){% endif %};
+    margin: 0 0 16px;
+  }
+  #soile-email-{{ section.id }} .email__heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 400;
+    color: {% if section.settings.bg_color == '#2C3B2D' %}#FDFAF6{% else %}var(--soile-charcoal){% endif %};
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+  #soile-email-{{ section.id }} .email__subheading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: {% if section.settings.bg_color == '#2C3B2D' %}rgba(253,250,246,0.75){% else %}var(--soile-mid-grey){% endif %};
+    margin: 0 0 36px;
+  }
+  #soile-email-{{ section.id }} .email__form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto 16px;
+    border: 1.5px solid {% if section.settings.bg_color == '#2C3B2D' %}rgba(255,255,255,0.3){% else %}var(--soile-forest){% endif %};
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  #soile-email-{{ section.id }} .email__input {
+    flex: 1;
+    background: {% if section.settings.bg_color == '#2C3B2D' %}rgba(255,255,255,0.1){% else %}#fff{% endif %};
+    border: none;
+    outline: none;
+    padding: 14px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: {% if section.settings.bg_color == '#2C3B2D' %}#fff{% else %}var(--soile-charcoal){% endif %};
+  }
+  #soile-email-{{ section.id }} .email__input::placeholder {
+    color: {% if section.settings.bg_color == '#2C3B2D' %}rgba(255,255,255,0.5){% else %}#999{% endif %};
+  }
+  #soile-email-{{ section.id }} .email__submit {
+    background: var(--soile-forest);
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  #soile-email-{{ section.id }} .email__submit:hover { background: var(--soile-forest-mid); }
+  #soile-email-{{ section.id }} .email__fine-print {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: {% if section.settings.bg_color == '#2C3B2D' %}rgba(253,250,246,0.45){% else %}#bbb{% endif %};
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    #soile-email-{{ section.id }} { padding-left: 20px; padding-right: 20px; }
+    #soile-email-{{ section.id }} .email__form { flex-direction: column; border: none; gap: 10px; }
+    #soile-email-{{ section.id }} .email__input {
+      border: 1.5px solid var(--soile-border);
+      border-radius: 2px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #soile-email-{{ section.id }} .email__submit { width: 100%; padding: 16px; }
+  }
+{% endstyle %}
+
+<section id="soile-email-{{ section.id }}">
+  <div class="email__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="email__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h2 class="email__heading">{{ section.settings.heading }}</h2>
+    {%- if section.settings.subheading != blank -%}
+      <p class="email__subheading">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    {%- form 'customer', id: 'soile-email-form-' | append: section.id -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,soile-signup">
+      <div class="email__form">
+        <input
+          class="email__input"
+          type="email"
+          name="contact[email]"
+          id="soile-email-{{ section.id }}"
+          placeholder="{{ section.settings.placeholder }}"
+          required
+          autocomplete="email"
+        >
+        <button type="submit" class="email__submit">{{ section.settings.cta }}</button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p style="color: var(--soile-sage); font-family: 'DM Sans', sans-serif; font-size: 14px; margin: 0 0 16px;">
+          Thank you — welcome to the Soile community.
+        </p>
+      {%- endif -%}
+    {%- endform -%}
+
+    {%- if section.settings.fine_print != blank -%}
+      <p class="email__fine-print">{{ section.settings.fine_print }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Soile Email Signup",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Join us"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Live a little lighter."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Practical tips, new arrivals, and honest advice on making your home a little more sustainable. No noise, no pressure."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button label",
+      "default": "Join the community"
+    },
+    {
+      "type": "text",
+      "id": "fine_print",
+      "label": "Fine print",
+      "default": "No spam. Unsubscribe anytime."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#2C3B2D"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 40, "max": 140, "step": 8,
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 40, "max": 140, "step": 8,
+      "default": 96
+    }
+  ],
+  "presets": [
+    { "name": "Soile Email Signup", "category": "Soile Co." }
+  ]
+}
+{% endschema %}

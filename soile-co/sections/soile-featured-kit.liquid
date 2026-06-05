@@ -1,0 +1,282 @@
+{% comment %}
+  SOILE CO. — Featured Kit / Split Promo Section
+  File: sections/soile-featured-kit.liquid
+{% endcomment %}
+
+{% style %}
+  #soile-kit-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 48px {{ section.settings.padding_bottom }}px;
+  }
+  #soile-kit-{{ section.id }} .kit__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  #soile-kit-{{ section.id }} .kit__image-wrap {
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+  }
+  #soile-kit-{{ section.id }} .kit__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  #soile-kit-{{ section.id }} .kit__image-wrap:hover .kit__image { transform: scale(1.03); }
+  #soile-kit-{{ section.id }} .kit__content {}
+  #soile-kit-{{ section.id }} .kit__eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soile-sage);
+    margin: 0 0 20px;
+  }
+  #soile-kit-{{ section.id }} .kit__heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 46px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--soile-charcoal);
+    margin: 0 0 20px;
+  }
+  #soile-kit-{{ section.id }} .kit__body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #4A4A4A;
+    margin: 0 0 12px;
+  }
+  #soile-kit-{{ section.id }} .kit__price-note {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--soile-mid-grey);
+    margin: 0 0 32px;
+  }
+  #soile-kit-{{ section.id }} .kit__price-note strong {
+    color: var(--soile-forest);
+    font-weight: 500;
+  }
+  #soile-kit-{{ section.id }} .kit__includes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    border-top: 1px solid var(--soile-border);
+  }
+  #soile-kit-{{ section.id }} .kit__includes li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--soile-charcoal);
+    padding: 10px 0 10px 20px;
+    border-bottom: 1px solid var(--soile-border);
+    position: relative;
+  }
+  #soile-kit-{{ section.id }} .kit__includes li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--soile-sage);
+  }
+  #soile-kit-{{ section.id }} .kit__ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    #soile-kit-{{ section.id }} .kit__inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    #soile-kit-{{ section.id }} { padding-left: 20px; padding-right: 20px; }
+  }
+{% endstyle %}
+
+<section id="soile-kit-{{ section.id }}">
+  <div class="kit__inner">
+    {%- if section.settings.image_side == 'left' -%}
+      <div class="kit__image-wrap soile-fade-up">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 900 | image_tag: class: 'kit__image', loading: 'lazy' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'kit__image' }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="kit__content soile-fade-up soile-fade-up--delay-1">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="kit__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="kit__heading">{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="kit__body">{{ section.settings.body }}</p>
+      {%- endif -%}
+      {%- if section.settings.price_note != blank -%}
+        <p class="kit__price-note">{{ section.settings.price_note }}</p>
+      {%- endif -%}
+
+      {%- unless section.blocks.size == 0 -%}
+        <ul class="kit__includes">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>{{ block.settings.item }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endunless -%}
+
+      <div class="kit__ctas">
+        {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+          <a href="{{ section.settings.cta_url }}" class="soile-btn-primary">
+            {{ section.settings.cta_label }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank and section.settings.secondary_url != blank -%}
+          <a href="{{ section.settings.secondary_url }}" class="soile-btn-text">
+            {{ section.settings.secondary_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.image_side == 'right' -%}
+      <div class="kit__image-wrap soile-fade-up soile-fade-up--delay-2">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 900 | image_tag: class: 'kit__image', loading: 'lazy' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'kit__image' }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Soile Featured Kit",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Start here"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The last plastic kitchen products you'll ever buy."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body text",
+      "default": "The Soile Kitchen Ritual Kit replaces the single-use plastic waste of an average Australian kitchen — beeswax wraps, silicone bags, bamboo cutlery, produce bags — all in one beautifully packaged kit."
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Price note",
+      "default": "From $119 AUD. Free shipping over $80."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Primary CTA",
+      "default": "Shop the Kitchen Ritual Kit"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary CTA"
+    },
+    {
+      "type": "url",
+      "id": "secondary_url",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product image"
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "Image position",
+      "options": [
+        { "value": "left",  "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FDFAF6"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 40, "max": 140, "step": 8,
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 40, "max": 140, "step": 8,
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "include_item",
+      "name": "Kit item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "item",
+          "label": "Item",
+          "default": "Beeswax food wraps — 3 sizes"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Soile Featured Kit",
+      "category": "Soile Co.",
+      "blocks": [
+        { "type": "include_item", "settings": { "item": "Beeswax food wraps — small, medium, large" } },
+        { "type": "include_item", "settings": { "item": "Silicone storage bags — 3 sizes" } },
+        { "type": "include_item", "settings": { "item": "Bamboo cutlery roll — fork, knife, spoon, chopsticks" } },
+        { "type": "include_item", "settings": { "item": "Organic cotton produce bags — set of 6" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

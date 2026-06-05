@@ -1,0 +1,226 @@
+{% comment %}
+  SOILE CO. — Values Section (3 columns)
+  File: sections/soile-values.liquid
+{% endcomment %}
+
+{% style %}
+  #soile-values-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 48px {{ section.settings.padding_bottom }}px;
+    border-top: 1px solid var(--soile-border);
+    border-bottom: 1px solid var(--soile-border);
+  }
+  #soile-values-{{ section.id }} .values__header {
+    max-width: 1200px;
+    margin: 0 auto 56px;
+    text-align: center;
+  }
+  #soile-values-{{ section.id }} .values__eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soile-sage);
+    margin: 0 0 16px;
+  }
+  #soile-values-{{ section.id }} .values__heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 400;
+    color: var(--soile-charcoal);
+    margin: 0;
+  }
+  #soile-values-{{ section.id }} .values__grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+  #soile-values-{{ section.id }} .value-item {
+    text-align: center;
+  }
+  #soile-values-{{ section.id }} .value-item__icon-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--soile-sage-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+  }
+  #soile-values-{{ section.id }} .value-item__icon-wrap svg {
+    width: 24px;
+    height: 24px;
+    color: var(--soile-forest);
+  }
+  #soile-values-{{ section.id }} .value-item__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--soile-charcoal);
+    margin: 0 0 12px;
+  }
+  #soile-values-{{ section.id }} .value-item__text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--soile-mid-grey);
+    margin: 0;
+  }
+  @media (max-width: 768px) {
+    #soile-values-{{ section.id }} .values__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    #soile-values-{{ section.id }} { padding-left: 20px; padding-right: 20px; }
+  }
+{% endstyle %}
+
+<section id="soile-values-{{ section.id }}">
+  {%- if section.settings.show_header -%}
+  <div class="values__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="values__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="values__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
+
+  <div class="values__grid">
+    {%- for block in section.blocks -%}
+      <div class="value-item soile-fade-up" style="animation-delay: {{ forloop.index0 | times: 0.12 }}s" {{ block.shopify_attributes }}>
+        <div class="value-item__icon-wrap">
+          {%- case block.settings.icon -%}
+            {%- when 'leaf' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21M9.09 9.91c.53-1.65 2.12-4.09 7.91-4.91-1.18 3.65-3.78 6.62-7.91 4.91zM3.82 21C5.3 15.43 8.5 12 12 10"/>
+              </svg>
+            {%- when 'recycle' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1.5 2 1.5 8 7.5 8"/><polyline points="22.5 22 22.5 16 16.5 16"/>
+                <path d="M22.49 9A10 10 0 005.64 5.64L1.5 8M22.5 16l-4.14 2.36A10 10 0 011.51 15"/>
+              </svg>
+            {%- when 'award' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+            {%- when 'heart' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+              </svg>
+            {%- when 'sun' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+            {%- else -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+          {%- endcase -%}
+        </div>
+        <h3 class="value-item__title">{{ block.settings.title }}</h3>
+        <p class="value-item__text">{{ block.settings.text }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Soile Values",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show section header",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F5F0E8"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 40, "max": 120, "step": 8,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 40, "max": 120, "step": 8,
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "leaf",    "label": "Leaf" },
+            { "value": "recycle", "label": "Recycle" },
+            { "value": "award",   "label": "Award / Cert" },
+            { "value": "heart",   "label": "Heart" },
+            { "value": "sun",     "label": "Sun" },
+            { "value": "shield",  "label": "Shield" }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Certified materials"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "We only carry products made from FSC-certified, GOTS-certified, or biodegradable materials. If it can't be verified, it's not in our range."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Soile Values",
+      "category": "Soile Co.",
+      "blocks": [
+        { "type": "value", "settings": { "icon": "award",   "title": "Certified materials",       "text": "We only carry products made from FSC-certified, GOTS-certified, or biodegradable materials. If it can't be verified, it's not in our range." } },
+        { "type": "value", "settings": { "icon": "recycle", "title": "Packaging that matches",    "text": "Every Soile order ships in recycled kraft paper with paper tape. No plastic satchels, no bubble wrap, no exceptions." } },
+        { "type": "value", "settings": { "icon": "leaf",    "title": "Built to last",             "text": "Cheap eco alternatives end up in landfill too. We choose products built to go the distance — so you replace them on your terms, not theirs." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

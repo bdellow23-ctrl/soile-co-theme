@@ -1,0 +1,340 @@
+{% comment %}
+  SOILE CO. — Product Main Section
+  File: sections/soile-product-main.liquid
+  Used in: templates/product.soile.json
+{% endcomment %}
+
+{% style %}
+  #soile-pdp-{{ section.id }} {
+    padding: 64px 48px 80px;
+    background: var(--soile-warm-white);
+  }
+  #soile-pdp-{{ section.id }} .pdp__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  /* Gallery */
+  #soile-pdp-{{ section.id }} .pdp__gallery {}
+  #soile-pdp-{{ section.id }} .pdp__main-image-wrap {
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--soile-linen);
+    aspect-ratio: 1/1;
+    margin-bottom: 12px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #soile-pdp-{{ section.id }} .pdp__thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__thumb {
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  #soile-pdp-{{ section.id }} .pdp__thumb.active,
+  #soile-pdp-{{ section.id }} .pdp__thumb:hover {
+    border-color: var(--soile-forest);
+  }
+  #soile-pdp-{{ section.id }} .pdp__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Content */
+  #soile-pdp-{{ section.id }} .pdp__content {
+    position: sticky;
+    top: 24px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__breadcrumb {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--soile-mid-grey);
+    letter-spacing: 0.04em;
+    margin: 0 0 20px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__breadcrumb a {
+    color: var(--soile-mid-grey);
+    text-decoration: none;
+  }
+  #soile-pdp-{{ section.id }} .pdp__breadcrumb a:hover { color: var(--soile-forest); }
+  #soile-pdp-{{ section.id }} .pdp__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--soile-charcoal);
+    margin: 0 0 10px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__tagline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--soile-mid-grey);
+    margin: 0 0 20px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__price-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--soile-border);
+  }
+  #soile-pdp-{{ section.id }} .pdp__price {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--soile-forest);
+  }
+  #soile-pdp-{{ section.id }} .pdp__review-stars {
+    font-size: 13px;
+    color: var(--soile-clay);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__review-stars span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--soile-mid-grey);
+    letter-spacing: 0;
+  }
+
+  /* Variant selector */
+  #soile-pdp-{{ section.id }} .pdp__variants {
+    margin-bottom: 24px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__variant-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--soile-charcoal);
+    margin: 0 0 10px;
+    display: block;
+  }
+  #soile-pdp-{{ section.id }} .pdp__variant-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  #soile-pdp-{{ section.id }} .pdp__variant-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--soile-charcoal);
+    background: #fff;
+    border: 1.5px solid var(--soile-border);
+    border-radius: 2px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  #soile-pdp-{{ section.id }} .pdp__variant-btn:hover,
+  #soile-pdp-{{ section.id }} .pdp__variant-btn.selected {
+    border-color: var(--soile-forest);
+    background: var(--soile-forest);
+    color: #fff;
+  }
+
+  /* Add to cart */
+  #soile-pdp-{{ section.id }} .pdp__atc-wrap {
+    margin-bottom: 24px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__atc-btn {
+    width: 100%;
+    background: var(--soile-forest);
+    color: #fff;
+    border: none;
+    padding: 18px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  #soile-pdp-{{ section.id }} .pdp__atc-btn:hover { background: var(--soile-forest-mid); }
+  #soile-pdp-{{ section.id }} .pdp__atc-btn[disabled] {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+
+  /* Trust micro-badges */
+  #soile-pdp-{{ section.id }} .pdp__micro-trust {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px 0;
+    border-top: 1px solid var(--soile-border);
+    border-bottom: 1px solid var(--soile-border);
+    margin-bottom: 28px;
+  }
+  #soile-pdp-{{ section.id }} .pdp__micro-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--soile-mid-grey);
+  }
+  #soile-pdp-{{ section.id }} .pdp__micro-trust-item svg {
+    width: 15px;
+    height: 15px;
+    color: var(--soile-sage);
+    flex-shrink: 0;
+  }
+
+  /* Short description */
+  #soile-pdp-{{ section.id }} .pdp__short-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #4A4A4A;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    #soile-pdp-{{ section.id }} {
+      padding: 32px 20px 56px;
+    }
+    #soile-pdp-{{ section.id }} .pdp__inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    #soile-pdp-{{ section.id }} .pdp__content { position: static; }
+  }
+{% endstyle %}
+
+<section id="soile-pdp-{{ section.id }}">
+  <div class="pdp__inner">
+
+    {%- comment %} ── Gallery ── {% endcomment %}
+    <div class="pdp__gallery">
+      <div class="pdp__main-image-wrap" id="pdp-main-img-{{ section.id }}">
+        {%- if product.featured_image != blank -%}
+          {{ product.featured_image | image_url: width: 1000 | image_tag: class: 'pdp__main-image', id: 'pdp-active-img-' | append: section.id, loading: 'eager' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'pdp__main-image' }}
+        {%- endif -%}
+      </div>
+
+      {%- if product.images.size > 1 -%}
+        <div class="pdp__thumbs">
+          {%- for image in product.images limit: 4 -%}
+            <div class="pdp__thumb {% if forloop.first %}active{% endif %}"
+                 onclick="
+                   document.getElementById('pdp-active-img-{{ section.id }}').src = '{{ image | image_url: width: 1000 }}';
+                   this.closest('.pdp__thumbs').querySelectorAll('.pdp__thumb').forEach(t=>t.classList.remove('active'));
+                   this.classList.add('active');
+                 ">
+              {{ image | image_url: width: 200 | image_tag: loading: 'lazy', alt: product.title }}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment %} ── Content ── {% endcomment %}
+    <div class="pdp__content">
+      <p class="pdp__breadcrumb">
+        <a href="/">Home</a> / <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a> / {{ product.title }}
+      </p>
+
+      <h1 class="pdp__title">{{ product.title }}</h1>
+
+      {%- if product.metafields.soile.tagline != blank -%}
+        <p class="pdp__tagline">{{ product.metafields.soile.tagline }}</p>
+      {%- endif -%}
+
+      <div class="pdp__price-row">
+        <span class="pdp__price">{{ product.price | money }}</span>
+        <div class="pdp__review-stars">
+          ★★★★★ <span>({{ product.metafields.reviews.rating_count | default: '—' }} reviews)</span>
+        </div>
+      </div>
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <div class="pdp__variants">
+            <label class="pdp__variant-label">{{ option.name }}</label>
+            <div class="pdp__variant-options">
+              {%- for value in option.values -%}
+                <button type="button" class="pdp__variant-btn {% if forloop.first %}selected{% endif %}"
+                        onclick="this.closest('.pdp__variant-options').querySelectorAll('.pdp__variant-btn').forEach(b=>b.classList.remove('selected')); this.classList.add('selected');">
+                  {{ value }}
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      {%- form 'product', product, id: 'soile-pdp-form-' | append: section.id -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <div class="pdp__atc-wrap">
+          <button type="submit" name="add" class="pdp__atc-btn"
+            {% unless product.available %}disabled{% endunless %}>
+            {%- if product.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+          </button>
+        </div>
+      {%- endform -%}
+
+      <div class="pdp__micro-trust">
+        <div class="pdp__micro-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Fast AU shipping
+        </div>
+        <div class="pdp__micro-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          30-day guarantee
+        </div>
+        <div class="pdp__micro-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Plastic-free packaging
+        </div>
+      </div>
+
+      <div class="pdp__short-desc soile-product-body">
+        {{ product.description | split: '<h3>' | first }}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Soile Product Main",
+  "tag": "section",
+  "settings": [],
+  "presets": [
+    { "name": "Soile Product Main", "category": "Soile Co." }
+  ]
+}
+{% endschema %}

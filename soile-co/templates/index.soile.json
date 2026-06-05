@@ -1,0 +1,159 @@
+{
+  "sections": {
+    "trust-bar": {
+      "type": "soile-trust-bar",
+      "blocks": {
+        "trust-1": { "type": "trust_item", "settings": { "icon": "leaf",    "text": "Natural materials, certified sustainable" } },
+        "trust-2": { "type": "trust_item", "settings": { "icon": "package", "text": "Plastic-free packaging, always" } },
+        "trust-3": { "type": "trust_item", "settings": { "icon": "truck",   "text": "Fast AU shipping from local warehouse" } },
+        "trust-4": { "type": "trust_item", "settings": { "icon": "shield",  "text": "30-day satisfaction guarantee" } }
+      },
+      "block_order": ["trust-1", "trust-2", "trust-3", "trust-4"],
+      "settings": {
+        "bg_color": "#2C3B2D",
+        "text_color": "#E8E0D0"
+      }
+    },
+    "hero": {
+      "type": "soile-hero",
+      "settings": {
+        "eyebrow": "Premium eco essentials",
+        "heading": "Your home, made beautifully simple.",
+        "subheading": "Premium everyday essentials. Zero compromise — on quality or the planet.",
+        "cta_label": "Shop the collection",
+        "secondary_cta_label": "See what we're made of",
+        "min_height": 680,
+        "text_align": "left",
+        "overlay_strength": 45,
+        "heading_color": "#FDFAF6",
+        "bg_color": "#2C3B2D"
+      }
+    },
+    "collection": {
+      "type": "soile-collection",
+      "settings": {
+        "eyebrow": "The range",
+        "heading": "The essentials, reimagined.",
+        "subheading": "Six products. Every room. Nothing you don't need.",
+        "columns": 3,
+        "product_limit": 6,
+        "gap": 28,
+        "view_all_label": "View all",
+        "bg_color": "#FDFAF6",
+        "padding_top": 96,
+        "padding_bottom": 48
+      }
+    },
+    "featured-kit": {
+      "type": "soile-featured-kit",
+      "blocks": {
+        "item-1": { "type": "include_item", "settings": { "item": "Beeswax food wraps — small, medium, large" } },
+        "item-2": { "type": "include_item", "settings": { "item": "Silicone storage bags — 3 sizes" } },
+        "item-3": { "type": "include_item", "settings": { "item": "Bamboo cutlery roll — fork, knife, spoon, chopsticks" } },
+        "item-4": { "type": "include_item", "settings": { "item": "Organic cotton produce bags — set of 6" } }
+      },
+      "block_order": ["item-1", "item-2", "item-3", "item-4"],
+      "settings": {
+        "eyebrow": "Start with the kitchen",
+        "heading": "The last plastic kitchen products you'll ever buy.",
+        "body": "The Soile Kitchen Ritual Kit replaces the single-use plastic waste of an average Australian kitchen — beeswax wraps, silicone bags, bamboo cutlery, produce bags — all in one beautifully packaged kit. It's the simplest upgrade your kitchen will ever get.",
+        "price_note": "From $119 AUD. Free shipping over $80.",
+        "cta_label": "Shop the Kitchen Ritual Kit",
+        "image_side": "right",
+        "bg_color": "#F5F0E8",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "story": {
+      "type": "soile-brand-story",
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "We got tired of choosing.",
+        "body": "Between beautiful and responsible. Between quality and conscience. Between products that last and products that don't cost the earth.\n\nSo we built Soile Co. to be the end of that choice.\n\nEvery product we carry is made from natural, certified materials — bamboo, organic cotton, stainless steel, beeswax. Every order ships in kraft paper, no plastic. Every supplier is vetted and transparent.\n\nNot because it's trendy. Because it's the only way that makes sense.",
+        "cta_label": "Read our standards",
+        "image_position": "left",
+        "bg_color": "#FDFAF6",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "values": {
+      "type": "soile-values",
+      "blocks": {
+        "val-1": { "type": "value", "settings": { "icon": "award",   "title": "Certified materials",    "text": "We only carry products made from FSC-certified, GOTS-certified, or biodegradable materials. If it can't be verified, it's not in our range." } },
+        "val-2": { "type": "value", "settings": { "icon": "recycle", "title": "Packaging that matches", "text": "Every Soile order ships in recycled kraft paper with paper tape. No plastic satchels, no bubble wrap, no exceptions." } },
+        "val-3": { "type": "value", "settings": { "icon": "leaf",    "title": "Built to last",          "text": "Cheap eco alternatives end up in landfill too. We choose products built to go the distance — so you replace them on your terms, not theirs." } }
+      },
+      "block_order": ["val-1", "val-2", "val-3"],
+      "settings": {
+        "show_header": false,
+        "bg_color": "#F5F0E8",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "reviews": {
+      "type": "soile-reviews",
+      "blocks": {
+        "rev-1": {
+          "type": "review",
+          "settings": {
+            "quote": "I bought the kitchen kit as a gift for myself after six months of telling myself I'd switch to eco. It arrived beautifully packaged — I genuinely felt like I'd bought something from a boutique. My plastic bags haven't been restocked since.",
+            "name": "Sarah M., Melbourne",
+            "product": "Kitchen Ritual Kit"
+          }
+        },
+        "rev-2": {
+          "type": "review",
+          "settings": {
+            "quote": "The bathroom reset kit was the first eco product I've tried that didn't feel like a downgrade. The shampoo bar lasts twice as long as I expected and the bamboo cloths are genuinely softer than disposable cotton rounds.",
+            "name": "Kate R., Brisbane",
+            "product": "Bathroom Reset Kit"
+          }
+        },
+        "rev-3": {
+          "type": "review",
+          "settings": {
+            "quote": "I got the cleaning concentrate kit mostly for the glass bottle, honestly. Three months in and I haven't touched a plastic cleaning bottle. The tablets work as well as anything I've used before.",
+            "name": "Jess T., Sydney",
+            "product": "Refillable Cleaning Kit"
+          }
+        }
+      },
+      "block_order": ["rev-1", "rev-2", "rev-3"],
+      "settings": {
+        "eyebrow": "Customer love",
+        "heading": "What our customers are saying.",
+        "header_align": "left",
+        "bg_color": "#FDFAF6",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "email-signup": {
+      "type": "soile-email-signup",
+      "settings": {
+        "eyebrow": "Join us",
+        "heading": "Live a little lighter.",
+        "subheading": "Practical tips, new arrivals, and honest advice on making your home a little more sustainable. No noise, no pressure.",
+        "placeholder": "Your email address",
+        "cta": "Join the community",
+        "fine_print": "No spam. Unsubscribe anytime.",
+        "bg_color": "#2C3B2D",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "trust-bar",
+    "hero",
+    "collection",
+    "featured-kit",
+    "story",
+    "values",
+    "reviews",
+    "email-signup"
+  ]
+}

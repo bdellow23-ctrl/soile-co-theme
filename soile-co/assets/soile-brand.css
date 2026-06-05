@@ -1,0 +1,278 @@
+/* ============================================================
+   SOILE CO. — Brand CSS
+   Add to: Assets > soile-brand.css
+   Then include in theme.liquid: {{ 'soile-brand.css' | asset_url | stylesheet_tag }}
+   ============================================================ */
+
+/* --- Colour palette --- */
+:root {
+  --soile-forest:     #2C3B2D;
+  --soile-forest-mid: #3B5E3D;
+  --soile-sage:       #7A9E6B;
+  --soile-sage-light: #C8DDB8;
+  --soile-clay:       #A0876A;
+  --soile-linen:      #E8E0D0;
+  --soile-cream:      #F5F0E8;
+  --soile-warm-white: #FDFAF6;
+  --soile-charcoal:   #2A2A2A;
+  --soile-mid-grey:   #6B6B6B;
+  --soile-border:     #DDD6C8;
+}
+
+/* --- Typography --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--soile-charcoal);
+  background-color: var(--soile-warm-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .soile-serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* --- Buttons --- */
+.soile-btn-primary {
+  display: inline-block;
+  background: var(--soile-forest);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.soile-btn-primary:hover { background: var(--soile-forest-mid); color: #fff; }
+
+.soile-btn-ghost {
+  display: inline-block;
+  background: transparent;
+  color: var(--soile-forest);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 13px 30px;
+  border: 1.5px solid var(--soile-forest);
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.soile-btn-ghost:hover {
+  background: var(--soile-forest);
+  color: #fff;
+}
+
+.soile-btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--soile-forest);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--soile-forest);
+  padding-bottom: 1px;
+  transition: opacity 0.2s;
+}
+.soile-btn-text:hover { opacity: 0.7; }
+.soile-btn-text::after { content: '→'; }
+
+/* --- Trust bar --- */
+.soile-trust-bar {
+  background: var(--soile-forest);
+  color: rgba(255,255,255,0.88);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+.soile-trust-bar__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.soile-trust-bar__item svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+@media (max-width: 768px) {
+  .soile-trust-bar { gap: 16px; }
+  .soile-trust-bar__item:nth-child(n+3) { display: none; }
+}
+
+/* --- Section spacing --- */
+.soile-section {
+  padding: 80px 0;
+}
+.soile-section--tight {
+  padding: 48px 0;
+}
+.soile-section--flush {
+  padding: 0;
+}
+.soile-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+@media (max-width: 768px) {
+  .soile-section { padding: 56px 0; }
+  .soile-container { padding: 0 20px; }
+}
+
+/* --- Section labels --- */
+.soile-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soile-sage);
+  margin: 0 0 16px;
+}
+
+/* --- Cert badges --- */
+.soile-cert-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.soile-cert-badge {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--soile-forest);
+  background: var(--soile-cream);
+  border: 1px solid var(--soile-border);
+  border-radius: 2px;
+  padding: 4px 10px;
+  letter-spacing: 0.04em;
+}
+
+/* --- Product page overrides --- */
+.soile-product-header {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--soile-charcoal);
+  margin-bottom: 8px;
+}
+.soile-product-subheader {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--soile-mid-grey);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.soile-product-price {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--soile-forest);
+  margin-bottom: 24px;
+}
+.soile-product-body h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soile-mid-grey);
+  margin: 28px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--soile-border);
+}
+.soile-product-body p,
+.soile-product-body li {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--soile-charcoal);
+}
+.soile-product-body ul {
+  padding-left: 0;
+  list-style: none;
+}
+.soile-product-body ul li {
+  padding: 6px 0 6px 20px;
+  position: relative;
+  border-bottom: 1px solid var(--soile-border);
+}
+.soile-product-body ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--soile-sage);
+}
+
+/* --- Reviews --- */
+.soile-review {
+  background: var(--soile-cream);
+  border-radius: 4px;
+  padding: 28px 32px;
+}
+.soile-review__stars {
+  color: var(--soile-clay);
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.soile-review__text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--soile-charcoal);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.soile-review__author {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soile-mid-grey);
+}
+
+/* --- Animations --- */
+@keyframes soile-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.soile-fade-up {
+  animation: soile-fade-up 0.6s ease both;
+}
+.soile-fade-up--delay-1 { animation-delay: 0.1s; }
+.soile-fade-up--delay-2 { animation-delay: 0.2s; }
+.soile-fade-up--delay-3 { animation-delay: 0.3s; }

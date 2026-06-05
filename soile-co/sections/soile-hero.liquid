@@ -1,0 +1,267 @@
+{% comment %}
+  SOILE CO. — Homepage Hero Section
+  File: sections/soile-hero.liquid
+  Add to homepage via theme editor: Add section > soile-hero
+{% endcomment %}
+
+{% style %}
+  #soile-hero-{{ section.id }} {
+    position: relative;
+    min-height: {{ section.settings.min_height }}px;
+    background-color: {{ section.settings.bg_color }};
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  #soile-hero-{{ section.id }} .hero__bg {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    opacity: {{ section.settings.image_opacity | divided_by: 100.0 }};
+  }
+  #soile-hero-{{ section.id }} .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      {{ section.settings.overlay_direction }},
+      rgba(44,59,45,{{ section.settings.overlay_strength | divided_by: 100.0 }}) 0%,
+      rgba(44,59,45,0.1) 100%
+    );
+  }
+  #soile-hero-{{ section.id }} .hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 48px;
+    max-width: 640px;
+    {% if section.settings.text_align == 'center' %}
+    text-align: center;
+    margin: 0 auto;
+    {% elsif section.settings.text_align == 'right' %}
+    margin-left: auto;
+    margin-right: 48px;
+    text-align: right;
+    {% else %}
+    margin-left: 48px;
+    {% endif %}
+  }
+  #soile-hero-{{ section.id }} .hero__eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(200,221,184,0.9);
+    margin: 0 0 20px;
+  }
+  #soile-hero-{{ section.id }} .hero__heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5.5vw, 68px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 20px;
+  }
+  #soile-hero-{{ section.id }} .hero__subheading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: rgba(253,250,246,0.85);
+    margin: 0 0 36px;
+  }
+  #soile-hero-{{ section.id }} .hero__cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    {% if section.settings.text_align == 'center' %}justify-content: center;{% endif %}
+  }
+  @media (max-width: 768px) {
+    #soile-hero-{{ section.id }} .hero__content {
+      padding: 80px 20px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    #soile-hero-{{ section.id }} .hero__cta-group {
+      justify-content: center;
+    }
+  }
+{% endstyle %}
+
+<section id="soile-hero-{{ section.id }}" class="soile-hero">
+  {%- if section.settings.image != blank -%}
+    {{
+      section.settings.image
+      | image_url: width: 1800
+      | image_tag: class: 'hero__bg', loading: 'eager', fetchpriority: 'high'
+    }}
+  {%- else -%}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'hero__bg' }}
+  {%- endif -%}
+
+  <div class="hero__overlay"></div>
+
+  <div class="hero__content soile-fade-up">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="hero__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h1 class="hero__heading">{{ section.settings.heading }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="hero__subheading">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    <div class="hero__cta-group">
+      {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+        <a href="{{ section.settings.cta_url }}" class="soile-btn-primary">
+          {{ section.settings.cta_label }}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.secondary_cta_label != blank and section.settings.secondary_cta_url != blank -%}
+        <a href="{{ section.settings.secondary_cta_url }}" class="soile-btn-text" style="color:#fff; border-color:rgba(255,255,255,0.6);">
+          {{ section.settings.secondary_cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Soile Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Premium eco essentials"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your home, made beautifully simple."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Premium everyday essentials. Zero compromise — on quality or the planet."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Primary CTA label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary CTA label",
+      "default": "See what we're made of"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Image & Colours"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "range",
+      "id": "image_opacity",
+      "label": "Image opacity",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "default": 85
+    },
+    {
+      "type": "range",
+      "id": "overlay_strength",
+      "label": "Dark overlay strength",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 45
+    },
+    {
+      "type": "select",
+      "id": "overlay_direction",
+      "label": "Overlay direction",
+      "options": [
+        { "value": "to right", "label": "Left to right" },
+        { "value": "to left", "label": "Right to left" },
+        { "value": "to top", "label": "Bottom to top" }
+      ],
+      "default": "to right"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background colour (no image)",
+      "default": "#2C3B2D"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading colour",
+      "default": "#FDFAF6"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height (px)",
+      "min": 400,
+      "max": 900,
+      "step": 50,
+      "default": 650
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Soile Hero",
+      "category": "Soile Co."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,238 @@
+{% comment %}
+  SOILE CO. — Reviews Section
+  File: sections/soile-reviews.liquid
+{% endcomment %}
+
+{% style %}
+  #soile-reviews-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 48px {{ section.settings.padding_bottom }}px;
+  }
+  #soile-reviews-{{ section.id }} .reviews__header {
+    max-width: 1200px;
+    margin: 0 auto 56px;
+    text-align: {{ section.settings.header_align }};
+  }
+  #soile-reviews-{{ section.id }} .reviews__eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soile-sage);
+    margin: 0 0 16px;
+  }
+  #soile-reviews-{{ section.id }} .reviews__heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 400;
+    color: var(--soile-charcoal);
+    margin: 0;
+  }
+  #soile-reviews-{{ section.id }} .reviews__grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  #soile-reviews-{{ section.id }} .review-card {
+    background: var(--soile-cream);
+    border-radius: 2px;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  #soile-reviews-{{ section.id }} .review-card__stars {
+    color: var(--soile-clay);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+  #soile-reviews-{{ section.id }} .review-card__quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--soile-charcoal);
+    margin: 0 0 24px;
+    flex: 1;
+  }
+  #soile-reviews-{{ section.id }} .review-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--soile-border);
+    padding-top: 20px;
+  }
+  #soile-reviews-{{ section.id }} .review-card__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--soile-sage-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--soile-forest);
+    flex-shrink: 0;
+  }
+  #soile-reviews-{{ section.id }} .review-card__author {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--soile-mid-grey);
+    margin: 0 0 2px;
+  }
+  #soile-reviews-{{ section.id }} .review-card__product {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--soile-mid-grey);
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    #soile-reviews-{{ section.id }} .reviews__grid { grid-template-columns: 1fr; }
+    #soile-reviews-{{ section.id }} { padding-left: 20px; padding-right: 20px; }
+  }
+{% endstyle %}
+
+<section id="soile-reviews-{{ section.id }}">
+  <div class="reviews__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="reviews__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h2 class="reviews__heading">{{ section.settings.heading }}</h2>
+  </div>
+
+  <div class="reviews__grid">
+    {%- for block in section.blocks -%}
+      <div class="review-card soile-fade-up" style="animation-delay: {{ forloop.index0 | times: 0.1 }}s" {{ block.shopify_attributes }}>
+        <div class="review-card__stars">★★★★★</div>
+        <p class="review-card__quote">"{{ block.settings.quote }}"</p>
+        <div class="review-card__meta">
+          <div class="review-card__avatar">{{ block.settings.name | slice: 0, 1 | upcase }}</div>
+          <div>
+            <p class="review-card__author">{{ block.settings.name }}</p>
+            {%- if block.settings.product != blank -%}
+              <p class="review-card__product">{{ block.settings.product }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Soile Reviews",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Customer love"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What our customers are saying."
+    },
+    {
+      "type": "select",
+      "id": "header_align",
+      "label": "Header alignment",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FDFAF6"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 40, "max": 140, "step": 8,
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 40, "max": 140, "step": 8,
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review text",
+          "default": "I bought the kitchen kit as a gift for myself after six months of telling myself I'd switch to eco. It arrived beautifully packaged — I genuinely felt like I'd bought something from a boutique."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name",
+          "default": "Sarah M., Melbourne"
+        },
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Product purchased",
+          "default": "Kitchen Ritual Kit"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Soile Reviews",
+      "category": "Soile Co.",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "quote": "I bought the kitchen kit as a gift for myself after six months of telling myself I'd switch to eco. It arrived beautifully packaged — I genuinely felt like I'd bought something from a boutique. My plastic bags haven't been restocked since.",
+            "name": "Sarah M., Melbourne",
+            "product": "Kitchen Ritual Kit"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "The bathroom reset kit was the first eco product I've tried that didn't feel like a downgrade. The shampoo bar lasts twice as long as I expected and the bamboo cloths are genuinely softer than disposable cotton rounds.",
+            "name": "Kate R., Brisbane",
+            "product": "Bathroom Reset Kit"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "I got the cleaning concentrate kit mostly for the glass bottle, honestly. Three months in and I haven't touched a plastic cleaning bottle. The tablets work as well as anything I've used before.",
+            "name": "Jess T., Sydney",
+            "product": "Refillable Cleaning Kit"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

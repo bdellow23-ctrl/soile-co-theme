@@ -1,0 +1,309 @@
+{% comment %}
+  SOILE CO. — Product Tabs Section (full description, certifications, shipping)
+  File: sections/soile-product-tabs.liquid
+{% endcomment %}
+
+{% style %}
+  #soile-tabs-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: 0 48px 80px;
+  }
+  #soile-tabs-{{ section.id }} .tabs__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  #soile-tabs-{{ section.id }} .tabs__nav {
+    display: flex;
+    border-bottom: 1.5px solid var(--soile-border);
+    margin-bottom: 48px;
+    gap: 0;
+  }
+  #soile-tabs-{{ section.id }} .tabs__nav-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--soile-mid-grey);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 16px 28px;
+    cursor: pointer;
+    margin-bottom: -1.5px;
+    transition: all 0.2s;
+  }
+  #soile-tabs-{{ section.id }} .tabs__nav-btn:hover { color: var(--soile-forest); }
+  #soile-tabs-{{ section.id }} .tabs__nav-btn.active {
+    color: var(--soile-forest);
+    border-bottom-color: var(--soile-forest);
+  }
+  #soile-tabs-{{ section.id }} .tabs__panel {
+    display: none;
+  }
+  #soile-tabs-{{ section.id }} .tabs__panel.active {
+    display: block;
+    animation: soile-fade-up 0.35s ease both;
+  }
+  #soile-tabs-{{ section.id }} .tabs__two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  /* Full description styles */
+  #soile-tabs-{{ section.id }} .product-full-desc h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--soile-mid-grey);
+    margin: 32px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--soile-border);
+  }
+  #soile-tabs-{{ section.id }} .product-full-desc h3:first-child { margin-top: 0; }
+  #soile-tabs-{{ section.id }} .product-full-desc p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #4A4A4A;
+    margin: 0 0 16px;
+  }
+  #soile-tabs-{{ section.id }} .product-full-desc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+  }
+  #soile-tabs-{{ section.id }} .product-full-desc ul li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #4A4A4A;
+    padding: 8px 0 8px 20px;
+    border-bottom: 1px solid var(--soile-border);
+    position: relative;
+  }
+  #soile-tabs-{{ section.id }} .product-full-desc ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--soile-sage);
+  }
+
+  /* Cert panel */
+  #soile-tabs-{{ section.id }} .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  #soile-tabs-{{ section.id }} .cert-item {
+    background: var(--soile-cream);
+    border: 1px solid var(--soile-border);
+    border-radius: 2px;
+    padding: 20px;
+  }
+  #soile-tabs-{{ section.id }} .cert-item__label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--soile-forest);
+    margin: 0 0 6px;
+  }
+  #soile-tabs-{{ section.id }} .cert-item__desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--soile-mid-grey);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Shipping panel */
+  #soile-tabs-{{ section.id }} .shipping-rows {}
+  #soile-tabs-{{ section.id }} .shipping-row {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--soile-border);
+    align-items: flex-start;
+  }
+  #soile-tabs-{{ section.id }} .shipping-row__icon {
+    width: 20px;
+    height: 20px;
+    color: var(--soile-sage);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  #soile-tabs-{{ section.id }} .shipping-row__title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--soile-charcoal);
+    margin: 0 0 4px;
+  }
+  #soile-tabs-{{ section.id }} .shipping-row__text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--soile-mid-grey);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    #soile-tabs-{{ section.id }} { padding-left: 20px; padding-right: 20px; }
+    #soile-tabs-{{ section.id }} .tabs__two-col { grid-template-columns: 1fr; gap: 40px; }
+    #soile-tabs-{{ section.id }} .tabs__nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    #soile-tabs-{{ section.id }} .tabs__nav-btn { padding: 14px 16px; font-size: 11px; white-space: nowrap; }
+  }
+{% endstyle %}
+
+<section id="soile-tabs-{{ section.id }}">
+  <div class="tabs__inner">
+    <div class="tabs__nav" role="tablist">
+      <button class="tabs__nav-btn active" role="tab"
+              onclick="soileSwitchTab('{{ section.id }}', 'details', this)">
+        Full details
+      </button>
+      <button class="tabs__nav-btn" role="tab"
+              onclick="soileSwitchTab('{{ section.id }}', 'certs', this)">
+        Certifications
+      </button>
+      <button class="tabs__nav-btn" role="tab"
+              onclick="soileSwitchTab('{{ section.id }}', 'shipping', this)">
+        Shipping & returns
+      </button>
+    </div>
+
+    {%- comment %} Details tab {% endcomment %}
+    <div class="tabs__panel active" id="soile-tab-details-{{ section.id }}" role="tabpanel">
+      <div class="product-full-desc">
+        {{ product.description }}
+      </div>
+    </div>
+
+    {%- comment %} Certifications tab {% endcomment %}
+    <div class="tabs__panel" id="soile-tab-certs-{{ section.id }}" role="tabpanel">
+      <div class="cert-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'cert' -%}
+            <div class="cert-item" {{ block.shopify_attributes }}>
+              <p class="cert-item__label">{{ block.settings.label }}</p>
+              <p class="cert-item__desc">{{ block.settings.description }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <p style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--soile-mid-grey);line-height:1.7;">
+        Certification documentation is available on request. Email us at <a href="mailto:hello@soileco.com.au" style="color:var(--soile-forest);">hello@soileco.com.au</a> and we'll send the relevant supplier documentation within 48 hours.
+      </p>
+    </div>
+
+    {%- comment %} Shipping tab {% endcomment %}
+    <div class="tabs__panel" id="soile-tab-shipping-{{ section.id }}" role="tabpanel">
+      <div class="shipping-rows">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'shipping_row' -%}
+            <div class="shipping-row" {{ block.shopify_attributes }}>
+              <svg class="shipping-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                {%- case block.settings.icon -%}
+                  {%- when 'truck' -%}<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                  {%- when 'refresh' -%}<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+                  {%- when 'package' -%}<path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+                  {%- when 'mail' -%}<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                {%- endcase -%}
+              </svg>
+              <div>
+                <p class="shipping-row__title">{{ block.settings.title }}</p>
+                <p class="shipping-row__text">{{ block.settings.text }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function soileSwitchTab(sectionId, tabName, btn) {
+  var section = document.getElementById('soile-tabs-' + sectionId);
+  section.querySelectorAll('.tabs__panel').forEach(function(p) { p.classList.remove('active'); });
+  section.querySelectorAll('.tabs__nav-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('soile-tab-' + tabName + '-' + sectionId).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+{% schema %}
+{
+  "name": "Soile Product Tabs",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FDFAF6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "cert",
+      "name": "Certification badge",
+      "settings": [
+        { "type": "text",     "id": "label",       "label": "Cert name",        "default": "FSC Certified" },
+        { "type": "textarea", "id": "description",  "label": "Description",      "default": "Forest Stewardship Council certified bamboo and wood materials. Ensures responsible forest management." }
+      ]
+    },
+    {
+      "type": "shipping_row",
+      "name": "Shipping info row",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck",   "label": "Truck" },
+            { "value": "refresh", "label": "Returns" },
+            { "value": "package", "label": "Package" },
+            { "value": "mail",    "label": "Mail" }
+          ],
+          "default": "truck"
+        },
+        { "type": "text",     "id": "title", "label": "Title", "default": "Standard shipping" },
+        { "type": "textarea", "id": "text",  "label": "Details", "default": "3–7 business days across Australia. Shipped from our Melbourne warehouse." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Soile Product Tabs",
+      "category": "Soile Co.",
+      "blocks": [
+        { "type": "cert", "settings": { "label": "FSC Certified",           "description": "Forest Stewardship Council certified bamboo and wood. Ensures responsible forest management and no illegal logging." } },
+        { "type": "cert", "settings": { "label": "GOTS Certified",          "description": "Global Organic Textile Standard. Certifies organic fibre status and responsible processing, including social criteria." } },
+        { "type": "cert", "settings": { "label": "EN13432 Compostable",     "description": "European standard for packaging compostability. Products meet industrial compost conditions within 180 days." } },
+        { "type": "cert", "settings": { "label": "Food-grade Materials",    "description": "All food-contact materials (silicone, bamboo, beeswax) are certified food-grade and free from BPA, phthalates, and heavy metals." } },
+        { "type": "shipping_row", "settings": { "icon": "truck",   "title": "Standard shipping (free over $80)", "text": "3–7 business days across Australia. Fulfilled from our Melbourne warehouse via Australia Post." } },
+        { "type": "shipping_row", "settings": { "icon": "truck",   "title": "Express shipping",                  "text": "1–3 business days. Available at checkout. $12.95 flat rate, or free on orders over $150." } },
+        { "type": "shipping_row", "settings": { "icon": "refresh", "title": "30-day satisfaction guarantee",     "text": "If you're not happy with your order for any reason, contact us within 30 days for a full refund or replacement. No awkward questions." } },
+        { "type": "shipping_row", "settings": { "icon": "package", "title": "Plastic-free packaging",            "text": "Every Soile order ships in recycled kraft paper with paper tape. No plastic satchels, no bubble wrap." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

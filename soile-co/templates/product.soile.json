@@ -1,0 +1,48 @@
+{% comment %}
+  SOILE CO. — Product Page Template
+  File: templates/product.soile.json
+  
+  HOW TO USE:
+  1. In Shopify Admin > Online Store > Themes > Edit code
+  2. Under Templates, click "Add a new template"
+  3. Select "product", choose "JSON", name it "soile"
+  4. Paste the contents of this file (the JSON below)
+  5. Assign this template to your products:
+     Product > Edit > Theme template > soile
+{% endcomment %}
+
+{
+  "sections": {
+    "product-main": {
+      "type": "soile-product-main",
+      "settings": {}
+    },
+    "product-certs": {
+      "type": "soile-cert-strip",
+      "settings": {}
+    },
+    "product-tabs": {
+      "type": "soile-product-tabs",
+      "settings": {}
+    },
+    "upsell": {
+      "type": "soile-collection",
+      "settings": {
+        "eyebrow": "Complete your kit",
+        "heading": "You might also love.",
+        "columns": 3,
+        "product_limit": 3,
+        "bg_color": "#F5F0E8"
+      }
+    },
+    "reviews": {
+      "type": "soile-reviews",
+      "settings": {
+        "eyebrow": "From our customers",
+        "heading": "What they're saying.",
+        "bg_color": "#FDFAF6"
+      }
+    }
+  },
+  "order": ["product-main", "product-certs", "product-tabs", "upsell", "reviews"]
+}
